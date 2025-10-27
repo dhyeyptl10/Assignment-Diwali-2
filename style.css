@@ -1,0 +1,725 @@
+/* ==================== RESET & BASE STYLES ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #0a0a0a;
+    color: #ffffff;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #ff5555;
+}
+
+button, select, input {
+    font-family: inherit;
+}
+
+/* ==================== HEADER & NAVIGATION ==================== */
+.header {
+    background-color: #1a1a1a;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.navbar {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    flex-wrap: wrap;
+}
+
+/* Logo */
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.logo-text {
+    color: #ffffff;
+}
+
+.logo-plus {
+    color: #ff5555;
+}
+
+/* Hamburger Menu (Hidden by default) */
+.menu-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+/* Navigation Menu */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu li a {
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+
+.nav-menu li a:hover {
+    color: #ff5555;
+}
+
+/* Right Side Navigation */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-box input {
+    background-color: #2a2a2a;
+    border: 1px solid #3a3a3a;
+    color: #ffffff;
+    padding: 0.6rem 2.5rem 0.6rem 1rem;
+    border-radius: 5px;
+    width: 250px;
+    transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: #ff5555;
+    background-color: #333333;
+}
+
+.search-box input::placeholder {
+    color: #888888;
+}
+
+.search-icon {
+    position: absolute;
+    right: 10px;
+    font-size: 1.2rem;
+}
+
+.language-selector select {
+    background-color: #2a2a2a;
+    border: 1px solid #3a3a3a;
+    color: #ffffff;
+    padding: 0.6rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.language-selector select:hover {
+    border-color: #ff5555;
+}
+
+.language-selector select:focus {
+    outline: none;
+    border-color: #ff5555;
+}
+
+/* ==================== MAIN CONTENT ==================== */
+.main-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* ==================== MANGA SECTIONS ==================== */
+.manga-section {
+    margin-bottom: 3rem;
+}
+
+.manga-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Manga Card */
+.manga-card {
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.manga-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(255, 85, 85, 0.3);
+}
+
+.manga-cover {
+    width: 100%;
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+    background-color: #2a2a2a;
+}
+
+/* Image styling inside cover */
+.manga-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.manga-card:hover .manga-cover img {
+    transform: scale(1.05);
+}
+
+.manga-title {
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.8rem 0.8rem 0.3rem;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.manga-author {
+    font-size: 0.85rem;
+    color: #b0b0b0;
+    padding: 0 0.8rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.language-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.6rem 0.8rem 0.8rem;
+}
+
+.lang-tag {
+    background-color: #333333;
+    color: #ffffff;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* ==================== MANGA LIST SECTION ==================== */
+.manga-list-section {
+    margin-bottom: 3rem;
+}
+
+.breadcrumb {
+    font-size: 0.9rem;
+    color: #888888;
+    margin-bottom: 1rem;
+}
+
+.breadcrumb a {
+    color: #ff5555;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+}
+
+/* Tabs using Radio Buttons */
+.tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid #333333;
+    margin-bottom: 2rem;
+}
+
+.tabs input[type="radio"] {
+    display: none;
+}
+
+.tab-label {
+    padding: 1rem 2rem;
+    cursor: pointer;
+    color: #888888;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+    position: relative;
+    bottom: -2px;
+}
+
+.tabs input[type="radio"]:checked + .tab-label {
+    color: #ffffff;
+    border-bottom-color: #ff5555;
+}
+
+.tab-label:hover {
+    color: #ffffff;
+}
+
+/* Filter Section */
+.filter-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.sort-filter {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.sort-filter label {
+    font-size: 0.95rem;
+    color: #b0b0b0;
+}
+
+.sort-filter select {
+    background-color: #2a2a2a;
+    border: 1px solid #3a3a3a;
+    color: #ffffff;
+    padding: 0.6rem 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sort-filter select:hover,
+.sort-filter select:focus {
+    border-color: #ff5555;
+    outline: none;
+}
+
+.filter-btn {
+    background-color: #2a2a2a;
+    border: 1px solid #3a3a3a;
+    color: #ffffff;
+    padding: 0.6rem 2rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background-color: #ff5555;
+    border-color: #ff5555;
+}
+
+/* ==================== FOOTER ==================== */
+.footer {
+    background-color: #1a1a1a;
+    padding: 3rem 2rem 2rem;
+    margin-top: 4rem;
+    border-top: 1px solid #333333;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.app-download {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background-color: #0a0a0a;
+    border-radius: 10px;
+}
+
+.app-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.download-text {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+}
+
+.store-badges {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.store-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background-color: #2a2a2a;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.store-badge:hover {
+    background-color: #333333;
+    transform: translateY(-2px);
+}
+
+.badge-icon {
+    font-size: 2rem;
+}
+
+.badge-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.badge-text small {
+    font-size: 0.7rem;
+    color: #b0b0b0;
+}
+
+.badge-text strong {
+    font-size: 1rem;
+    color: #ffffff;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding: 1.5rem 0;
+}
+
+.footer-links a {
+    color: #b0b0b0;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #ff5555;
+}
+
+.social-media {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.social-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #2a2a2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    background-color: #ff5555;
+    transform: scale(1.1);
+}
+
+.footer-info {
+    padding-top: 2rem;
+    border-top: 1px solid #333333;
+}
+
+.abj-mark {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-start;
+}
+
+.abj-logo {
+    background-color: #2a2a2a;
+    padding: 1rem;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    text-align: center;
+    line-height: 1.2;
+    min-width: 60px;
+}
+
+.abj-text {
+    font-size: 0.75rem;
+    color: #888888;
+    line-height: 1.6;
+}
+
+.abj-text a {
+    color: #ff5555;
+}
+
+.copyright {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #666666;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+/* Tablet (768px - 1023px) */
+@media (max-width: 1023px) {
+    .navbar {
+        padding: 1rem;
+    }
+    
+    .nav-menu {
+        gap: 1rem;
+    }
+    
+    .search-box input {
+        width: 200px;
+    }
+    
+    .manga-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 1.2rem;
+    }
+}
+
+/* Mobile & Small Tablet (max-width: 767px) */
+@media (max-width: 767px) {
+    /* Mobile Navigation */
+    .hamburger {
+        display: flex;
+        order: 3;
+    }
+    
+    .menu-toggle:checked ~ .hamburger span:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 8px);
+    }
+    
+    .menu-toggle:checked ~ .hamburger span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .menu-toggle:checked ~ .hamburger span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+    
+    .nav-menu {
+        display: none;
+        width: 100%;
+        order: 4;
+        flex-direction: column;
+        gap: 0;
+        background-color: #1a1a1a;
+        padding: 1rem 0;
+        margin-top: 1rem;
+    }
+    
+    .menu-toggle:checked ~ .nav-menu {
+        display: flex;
+    }
+    
+    .nav-menu li {
+        width: 100%;
+    }
+    
+    .nav-menu li a {
+        display: block;
+        padding: 1rem 2rem;
+        border-bottom: 1px solid #2a2a2a;
+    }
+    
+    .nav-right {
+        width: 100%;
+        order: 5;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 1rem;
+        display: none;
+    }
+    
+    .menu-toggle:checked ~ .nav-right {
+        display: flex;
+    }
+    
+    .search-box {
+        width: 100%;
+    }
+    
+    .search-box input {
+        width: 100%;
+    }
+    
+    .language-selector {
+        width: 100%;
+    }
+    
+    .language-selector select {
+        width: 100%;
+    }
+    
+    /* Main Content */
+    .main-content {
+        padding: 1rem;
+    }
+    
+    .manga-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    .manga-cover {
+        height: 180px;
+    }
+    
+    .manga-title {
+        font-size: 0.9rem;
+    }
+    
+    .manga-author {
+        font-size: 0.8rem;
+    }
+    
+    /* Tabs */
+    .tabs {
+        flex-wrap: wrap;
+    }
+    
+    .tab-label {
+        padding: 0.8rem 1.2rem;
+        font-size: 0.9rem;
+    }
+    
+    /* Filter Section */
+    .filter-section {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+    }
+    
+    .sort-filter {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .sort-filter select,
+    .filter-btn {
+        width: 100%;
+    }
+    
+    /* Footer */
+    .footer {
+        padding: 2rem 1rem 1rem;
+    }
+    
+    .store-badges {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .store-badge {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+    
+    .footer-links {
+        gap: 1rem;
+        font-size: 0.85rem;
+    }
+    
+    .abj-mark {
+        flex-direction: column;
+    }
+}
+
+/* Extra Small Mobile (max-width: 480px) */
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.2rem;
+    }
+    
+    .manga-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+    
+    .manga-cover {
+        height: 160px;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+}
+
+/* Large Desktop (1440px+) */
+@media (min-width: 1440px) {
+    .manga-grid {
+        grid-template-columns: repeat(8, 1fr);
+    }
+}
+
+/* Medium Desktop (1024px - 1439px) */
+@media (min-width: 1024px) and (max-width: 1439px) {
+    .manga-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+/* Tablet (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .manga-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
